@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>🎉</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@700;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#130a1f;
+      --bg2:#1b1030;
+      --text:#ffffff;
+      --muted:#c7b8ff;
+      --warn:#5b21b6;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:'Consolas', monospace;
+      background: radial-gradient(900px 600px at 20% -10%, #30185a 0%, var(--bg2) 40%, var(--bg) 70%),
+                  radial-gradient(800px 600px at 120% 120%, #2a144b 0%, var(--bg2) 35%, var(--bg) 70%);
+      color:var(--text); display:grid; place-items:center; overflow:hidden; letter-spacing:0.5px; transition: background 500ms ease;
+    }
+    body.light{
+      background: radial-gradient(1200px 800px at 50% -10%, #b197ff 0%, #7c5cff 30%, #5b3bd9 60%, #3a2a8b 85%),
+                  radial-gradient(1000px 800px at 120% 140%, #e9ddff 0%, #bba7ff 40%, #7b61ff 75%);
+    }
+
+    .container{ width:min(960px, 92vw); text-align:center; position:relative; }
+
+    .top-text{ font-size:14px; margin-bottom:24px; transition:opacity .25s ease; }
+
+    .btn{ cursor:pointer; border:none; background:none; padding:10px; display:inline-grid; place-items:center; margin:10px 0; }
+    .pixel-gift{ width:88px; height:88px; image-rendering: pixelated; pointer-events:none; }
+
+    .bottom-text{ font-size:11px; color:var(--warn); margin-top:12px; opacity:.8; animation: blink 1.2s steps(2, jump-none) infinite; transition:opacity .2s ease; }
+    @keyframes blink { 0%,100%{opacity:.3} 50%{opacity:.85} }
+
+    .hidden{ display:none }
+
+    #greeting{ margin-top:14px; position:relative; }
+
+    .cake{ width:64px; height:64px; image-rendering: pixelated; margin-bottom:10px; display:inline-block; cursor:pointer; position:relative; }
+    .flame{ animation:flicker 0.3s infinite alternate; transform-origin:center; }
+    @keyframes flicker{ from{ transform:scaleY(1); opacity:.8 } to{ transform:scaleY(1.3); opacity:1 } }
+
+    .headline{ font-family:'Roboto', system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif; font-weight:900; font-size:clamp(28px, 6vw, 56px); color:#fff; margin-bottom:8px; text-transform:uppercase; }
+    .sub{ font-size:clamp(12px, 2.5vw, 18px); color:#f5ebff; opacity:0.95; margin-bottom:10px; text-transform:none; }
+    .from{ font-size:clamp(11px, 2vw, 15px); color:#e9ddff; opacity:0.9; margin-top:14px; text-transform:none; white-space:pre; }
+    .silly-warning{ font-size:10px; color:#f87171; margin-top:18px; animation: blink 1s infinite alternate; }
+
+    #makeWish{ font-size:14px; color:#fffbeb; opacity:0; position:absolute; top:-26px; left:50%; transform:translateX(-50%); cursor:pointer; padding:4px 6px; text-decoration:underline dotted; animation: pulse 1.4s infinite; }
+    #makeWish:focus{ outline:2px dashed #fff; outline-offset:2px }
+    @keyframes pulse{ 0%,100%{ filter:drop-shadow(0 0 0 rgba(255,255,255,0.0)); } 50%{ filter:drop-shadow(0 0 6px rgba(255,255,255,0.55)); } }
+
+    #confetti, #fireworks{ position:fixed; inset:0; z-index:0; pointer-events:none }
+
+    .balloons{ position:fixed; inset:0; pointer-events:none; z-index:0 }
+    .balloon{ position:absolute; bottom:-40px; width:16px; height:20px; image-rendering: pixelated; box-shadow: inset -3px -4px 0 rgba(0,0,0,0.25); animation: rise var(--dur,9s) linear forwards; }
+    .balloon::after{ content:""; position:absolute; left:50%; transform:translateX(-50%); bottom:-14px; width:1px; height:14px; background:#e5e7eb; opacity:.7 }
+    @keyframes rise{ from{ transform: translateY(0) } to{ transform: translateY(-120vh) } }
+
+    .float-heart{ position:fixed; transform:translate(-50%,0) scale(.8); font-size:56px; color:#fff; text-shadow:0 0 8px #fff, 0 0 12px #a78bfa; will-change:transform, opacity; animation: floatUp 1.4s linear forwards; }
+    @keyframes floatUp{ from{ opacity:.85; transform:translate(-50%,0) scale(.85) } to{ opacity:1; transform:translate(-50%,-30vh) scale(1.1) } }
+  </style>
+</head>
+<body>
+  <canvas id="confetti"></canvas>
+  <canvas id="fireworks"></canvas>
+  <div class="balloons" id="balloons" aria-hidden="true"></div>
+
+  <div class="container">
+    <div id="topText" class="top-text">here's a little gift from the little one</div>
+
+    <button id="openBtn" class="btn" aria-label="Open">
+      <svg class="pixel-gift" viewBox="0 0 32 32" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
+        <rect x="6" y="12" width="20" height="14" fill="#7c3aed"/>
+        <rect x="6" y="12" width="20" height="3" fill="#6d28d9"/>
+        <rect x="6" y="23" width="20" height="3" fill="#6d28d9"/>
+        <rect x="15" y="12" width="2" height="14" fill="#f5d0fe"/>
+        <rect x="6" y="18" width="20" height="2" fill="#f5d0fe"/>
+        <rect x="4" y="10" width="24" height="4" fill="#8b5cf6"/>
+        <rect x="14" y="6" width="4" height="4" fill="#f5d0fe"/>
+        <rect x="10" y="6" width="4" height="4" fill="#e9d5ff"/>
+        <rect x="18" y="6" width="4" height="4" fill="#e9d5ff"/>
+      </svg>
+    </button>
+
+    <div id="bottomText" class="bottom-text">(careful on clicking your gift!)</div>
+
+    <div id="greeting" class="hidden">
+      <svg id="cake" class="cake" viewBox="0 0 32 32" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
+        <rect x="8" y="20" width="16" height="6" fill="#a855f7"/>
+        <rect x="8" y="16" width="16" height="4" fill="#d8b4fe"/>
+        <rect x="8" y="14" width="16" height="2" fill="#f9a8d4"/>
+        <rect x="14" y="10" width="4" height="4" fill="#facc15" class="flame"/>
+        <rect x="15" y="6" width="2" height="4" fill="#fbbf24"/>
+      </svg>
+      <div class="headline">HAPPY BIRTHDAY, MOWM JAMIE!</div>
+      <div class="sub">May your year be filled with tiny miracles!</div>
+      <div class="from">  From the little one, Gracie ❤</div>
+      <div id="makeWish" role="button" tabindex="0" aria-label="Make a wish">MAKE A WISH ✨</div>
+      <div class="silly-warning">Fire Hazard!! Do not click the candle!!</div>
+    </div>
+  </div>
+
+  <script>
+    const openBtn=document.getElementById('openBtn');
+    const greeting=document.getElementById('greeting');
+    const bottomText=document.getElementById('bottomText');
+    const topText=document.getElementById('topText');
+    const balloonsWrap=document.getElementById('balloons');
+    const cake=document.getElementById('cake');
+    const makeWish=document.getElementById('makeWish');
+
+    // Confetti + Fireworks + Balloons setup
+    const confettiCanvas=document.getElementById('confetti');
+    const ctx=confettiCanvas.getContext('2d');
+    const fwCanvas=document.getElementById('fireworks');
+    const fctx=fwCanvas.getContext('2d');
+    let W,H;function resize(){W=confettiCanvas.width=innerWidth;H=confettiCanvas.height=innerHeight;fwCanvas.width=innerWidth;fwCanvas.height=innerHeight;}resize();addEventListener('resize',resize);
+    const COLORS=['#ef4444','#f59e0b','#facc15','#22c55e','#10b981','#06b6d4','#3b82f6','#8b5cf6','#ec4899','#f472b6','#a3e635','#34d399'];
+    const rnd=(a,b)=>Math.random()*(b-a)+a;
+
+    let particles=[],running=false,rafId;
+    function drawConfetti(){ctx.clearRect(0,0,W,H);const alive=[];for(const p of particles){p.vy+=p.gravity;p.x+=p.vx;p.y+=p.vy;p.life--;if(p.life>0&&p.y<H+12){alive.push(p);ctx.fillStyle=p.col;ctx.fillRect(p.x,p.y,p.sz,p.sz);}}particles=alive;if(particles.length>0){rafId=requestAnimationFrame(drawConfetti);}else{running=false;}}
+    function rainConfetti(ms=5000,rate=14){const id=setInterval(()=>{for(let i=0;i<rate;i++){particles.push({x:rnd(0,W),y:-10,vx:rnd(-0.6,0.6),vy:rnd(1,2),gravity:0.02,sz:rnd(2,5),col:COLORS[Math|rnd(0,COLORS.length)],life:260});}if(!running){running=true;drawConfetti();}},60);setTimeout(()=>clearInterval(id),ms);}
+
+    let bursts=[];function addBurst(x,y,count=60){for(let i=0;i<count;i++){bursts.push({x,y,r:2,sp:rnd(1,4),ang:rnd(0,Math.PI*2),life:60,col:COLORS[Math|rnd(0,COLORS.length)]});}}
+    function drawFw(){fctx.clearRect(0,0,W,H);const alive=[];for(const b of bursts){b.x+=Math.cos(b.ang)*b.sp;b.y+=Math.sin(b.ang)*b.sp;b.life--;if(b.life>0){alive.push(b);fctx.fillStyle=b.col;fctx.fillRect(b.x,b.y,b.r,b.r);}}bursts=alive;requestAnimationFrame(drawFw);}drawFw();
+
+    function spawnBalloons(){const bColors=['#a78bfa','#c084fc','#f472b6','#f59e0b','#34d399','#60a5fa','#fca5a5'];const makeOne=()=>{const b=document.createElement('div');b.className='balloon';const size=Math.floor(rnd(14,22));b.style.left=Math.floor(rnd(0,100))+'%';b.style.width=size+'px';b.style.height=Math.floor(size*1.2)+'px';b.style.background=bColors[Math.floor(rnd(0,bColors.length))];b.style.setProperty('--dur',(rnd(8,13))+'s');balloonsWrap.appendChild(b);b.addEventListener('animationend',()=>b.remove());setTimeout(makeOne,rnd(350,900));};makeOne();}
+
+    function playMelody(){const AudioCtx=window.AudioContext||window.webkitAudioContext;const ac=new AudioCtx();const now=ac.currentTime;const tempo=240;const beat=60/tempo;const verse=[['G4',1],['G4',1],['A4',2],['G4',2],['C5',2],['B4',4],['G4',1],['G4',1],['A4',2],['G4',2],['D5',2],['C5',4],['G4',1],['G4',1],['G5',2],['E5',2],['C5',2],['B4',2],['A4',2.5],['REST',0.5],['F5',1],['F5',1],['E5',2],['C5',2],['D5',2],['C5',4]];const notes=[...verse,...verse,['G5',1.5],['E5',1.5],['C5',2],['D5',2],['C5',4]];const freq=n=>{if(n==='REST')return 0;const A4=440;const N={'C':-9,'C#':-8,'D':-7,'D#':-6,'E':-5,'F':-4,'F#':-3,'G':-2,'G#':-1,'A':0,'A#':1,'B':2};const m=n.match(/([A-G]#?)(\d)/);const k=m[1],o=+m[2];const semis=N[k]+12*(o-4);return A4*Math.pow(2,semis/12);};let t=now+0.04;notes.forEach(([note,len])=>{if(note==='REST'){t+=len*beat;return;}const o=ac.createOscillator();const g=ac.createGain();g.gain.value=0;g.connect(ac.destination);o.type='square';o.frequency.value=freq(note);o.connect(g);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(0.16,t+0.02);g.gain.linearRampToValueAtTime(0.0001,t+len*beat-0.02);o.start(t);o.stop(t+len*beat);t+=len*beat+0.02;});}
+
+    openBtn.addEventListener('click',()=>{openBtn.style.display='none';greeting.classList.remove('hidden');bottomText.style.display='none';topText.style.opacity=0;document.body.classList.add('light');spawnBalloons();playMelody();rainConfetti(5000,16);addBurst(W/2,H/2,80);});
+
+    // Candle click: extra confetti burst + reveal Make a Wish
+    cake.addEventListener('click',()=>{const rect=cake.getBoundingClientRect();const x=rect.left+rect.width/2;const y=rect.top+rect.height/3;rainConfetti(4000,12);addBurst(x,y,80);makeWish.style.opacity=1;});
+
+    // Make a Wish: floating white heart -> pop into firework
+    function spawnHeart(){
+      const heart=document.createElement('div');
+      heart.textContent='❤';
+      heart.className='float-heart';
+      const x=rnd(20,80);
+      heart.style.left=x+'%';
+      heart.style.bottom='10%';
+      document.body.appendChild(heart);
+      setTimeout(()=>{
+        addBurst(x/100*W,H*0.3,80);
+        heart.remove();
+      },1400);
+    }
+    makeWish.addEventListener('click',spawnHeart);
+  </script>
+</body>
+</html>
